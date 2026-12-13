@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "deny": ["Bash(curl:*)", "Bash(wget:*)", "WebFetch"],
+    "allow": ["Read", "Write(drafts/**)", "Edit(drafts/**)"]
+  }
+}

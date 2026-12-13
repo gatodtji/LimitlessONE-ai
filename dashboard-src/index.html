@@ -1,0 +1,310 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.l1 { display:flex; flex-direction:column; gap:var(--cds-gap-xl); font-family:var(--font-anthropic-sans); }
+.l1-title { font-family:var(--font-anthropic-serif); font-weight:400; font-size:var(--cds-font-size-title); margin:0; }
+.l1-sub { color:var(--color-fg-muted); margin:var(--cds-gap-xs) 0 0; }
+.l1-take { font-size:var(--cds-font-size-heading); margin:0; }
+.l1-h { font-size:var(--cds-font-size-heading); font-weight:var(--cds-font-weight-medium); margin:0 0 var(--cds-gap-sm); }
+.l1-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:var(--cds-gap-md); }
+.l1-card { background:var(--color-panel); border:1px solid var(--color-border-line); border-radius:var(--cds-radius); padding:var(--cds-pad-lg); }
+.l1-label { font-size:var(--cds-font-size-caption); color:var(--color-fg-muted); margin:0; }
+.l1-num { font-family:var(--font-anthropic-serif); font-weight:400; font-size:var(--cds-font-size-title); font-variant-numeric:tabular-nums; margin:var(--cds-gap-xs) 0; min-height:1.2em; }
+.l1-track { height:6px; border-radius:3px; background:var(--cds-chart-grid); overflow:hidden; }
+.l1-fill { height:100%; width:0; background:var(--color-ok); }
+.l1-chart { position:relative; min-height:240px; }
+.l1-tip { position:absolute; pointer-events:none; background:var(--cds-surface-popover); border:1px solid var(--cds-border); box-shadow:var(--cds-shadow-popover); border-radius:var(--cds-radius); padding:var(--cds-pad-sm); font-size:var(--cds-font-size-caption); white-space:nowrap; }
+.l1-chart text { fill:var(--cds-text-secondary); font-size:var(--cds-font-size-caption); }
+.l1-legend { display:flex; gap:var(--cds-gap-md); font-size:var(--cds-font-size-caption); color:var(--color-fg-muted); margin:0 0 var(--cds-gap-sm); }
+.l1-sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:middle; }
+.l1-tablewrap { overflow-x:auto; }
+.l1-table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:var(--cds-font-size-body); }
+.l1-table th, .l1-table td { text-align:right; padding:var(--cds-pad-xs) var(--cds-pad-sm); border-bottom:1px solid var(--color-border-line); white-space:nowrap; }
+.l1-table th:first-child, .l1-table td:first-child { text-align:left; }
+.l1-table th { font-weight:var(--cds-font-weight-medium); color:var(--color-fg-muted); font-size:var(--cds-font-size-caption); }
+.l1-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--cds-gap-sm); }
+.l1-form label { display:flex; flex-direction:column; gap:var(--cds-gap-xs); font-size:var(--cds-font-size-caption); color:var(--color-fg-muted); }
+.l1-form input { font:inherit; font-size:var(--cds-font-size-body); padding:var(--cds-pad-xs) var(--cds-pad-sm); border:1px solid var(--color-border-line); border-radius:var(--cds-radius); background:var(--color-bg); color:var(--color-fg); }
+.l1-btn { font:inherit; padding:var(--cds-pad-sm) var(--cds-pad-lg); border-radius:var(--cds-radius); border:1px solid var(--color-border-line); background:var(--color-fg); color:var(--color-bg); cursor:pointer; margin-top:var(--cds-gap-sm); }
+.l1-msg { margin:var(--cds-gap-sm) 0 0; font-size:var(--cds-font-size-caption); }
+.l1-bad { color:var(--color-bad); }
+.l1-ok { color:var(--color-ok); }
+.l1-roster { margin:0; padding-left:1.2em; line-height:1.7; }
+.l1-note { font-size:var(--cds-font-size-caption); color:var(--color-fg-muted); margin:0; }
+</style>
+
+<div class="l1">
+  <header id="top">
+    <h1 class="l1-title">LimitlessONE AI Command Center</h1>
+    <p class="l1-sub">30-day pilot · 18 Core AI Employees, 7 active · GAT makes the important decisions</p>
+  </header>
+
+  <section id="takeaway">
+    <p class="l1-take" id="take-empty">No weeks logged yet. Add the first week's real numbers at the bottom of this page.</p>
+    <p class="l1-take" id="take-some" hidden>After <b data-draw="t-weeks" data-source="totals" data-field="weeks_logged" data-row="0">—</b> week(s): <b data-draw="t-sales" data-source="totals" data-field="settled_sales_usd" data-row="0">—</b> in settled sales against <b data-draw="t-cost" data-source="totals" data-field="operating_cost_usd" data-row="0">—</b> in operating costs, and <b data-draw="t-reg" data-source="totals" data-field="registry_signups" data-row="0">—</b> registry sign-ups.</p>
+  </section>
+
+  <section id="targets">
+    <h2 class="l1-h">Pilot to date vs 30-day targets</h2>
+    <div class="l1-grid">
+      <div class="l1-card" id="kpi-registry" data-embeddable>
+        <p class="l1-label">Family registry sign-ups</p>
+        <p class="l1-num dash-skeleton" data-draw="kpi" data-source="totals" data-field="registry_signups" data-row="0">—</p>
+        <div class="l1-track"><div class="l1-fill" data-draw="bar" data-field="registry_signups"></div></div>
+        <p class="l1-note">Target: <span data-draw="target" data-field="registry_signups">—</span></p>
+      </div>
+      <div class="l1-card" id="kpi-sales" data-embeddable>
+        <p class="l1-label">Settled sales (paid, not refunded)</p>
+        <p class="l1-num dash-skeleton" data-draw="kpi" data-money data-source="totals" data-field="settled_sales_usd" data-row="0">—</p>
+        <p class="l1-note">Net of operating costs: <span data-draw="kpi" data-money data-source="totals" data-field="net_usd" data-row="0">—</span></p>
+      </div>
+      <div class="l1-card" id="kpi-cost" data-embeddable>
+        <p class="l1-label">Operating costs (AI, software, ads)</p>
+        <p class="l1-num dash-skeleton" data-draw="kpi" data-money data-source="totals" data-field="operating_cost_usd" data-row="0">—</p>
+        <div class="l1-track"><div class="l1-fill" data-draw="bar" data-field="operating_cost_usd"></div></div>
+        <p class="l1-note">Monthly budget ceiling: <span data-draw="target" data-field="operating_cost_usd">—</span></p>
+      </div>
+      <div class="l1-card" id="kpi-merchants" data-embeddable>
+        <p class="l1-label">Qualified merchant prospects</p>
+        <p class="l1-num dash-skeleton" data-draw="kpi" data-source="totals" data-field="merchant_prospects" data-row="0">—</p>
+        <div class="l1-track"><div class="l1-fill" data-draw="bar" data-field="merchant_prospects"></div></div>
+        <p class="l1-note">Target: <span data-draw="target" data-field="merchant_prospects">—</span></p>
+      </div>
+      <div class="l1-card" id="kpi-content" data-embeddable>
+        <p class="l1-label">Content assets, latest week</p>
+        <p class="l1-num dash-skeleton" data-draw="kpi" data-source="totals" data-field="latest_content_assets" data-row="0">—</p>
+        <div class="l1-track"><div class="l1-fill" data-draw="bar" data-field="latest_content_assets"></div></div>
+        <p class="l1-note">Weekly target: <span data-draw="target" data-field="latest_content_assets">—</span></p>
+      </div>
+      <div class="l1-card" id="kpi-live" data-embeddable>
+        <p class="l1-label">Live-selling pilot shows</p>
+        <p class="l1-num dash-skeleton" data-draw="kpi" data-source="totals" data-field="live_shows" data-row="0">—</p>
+        <div class="l1-track"><div class="l1-fill" data-draw="bar" data-field="live_shows"></div></div>
+        <p class="l1-note">Target: <span data-draw="target" data-field="live_shows">—</span></p>
+      </div>
+      <div class="l1-card" id="kpi-time" data-embeddable>
+        <p class="l1-label">Human hours saved</p>
+        <p class="l1-num dash-skeleton" data-draw="kpi" data-source="totals" data-field="human_hours_saved" data-row="0">—</p>
+        <p class="l1-note">GAT review hours: <span data-draw="kpi" data-source="totals" data-field="gat_review_hours" data-row="0">—</span></p>
+      </div>
+      <div class="l1-card" id="kpi-work" data-embeddable>
+        <p class="l1-label">Work items completed and approved</p>
+        <p class="l1-num dash-skeleton" data-draw="kpi" data-source="totals" data-field="completed_work_items" data-row="0">—</p>
+        <p class="l1-note">Orders: <span data-draw="kpi" data-source="totals" data-field="orders" data-row="0">—</span> · Visits: <span data-draw="kpi" data-source="totals" data-field="site_visits" data-row="0">—</span></p>
+      </div>
+    </div>
+    <p class="l1-note" style="margin-top:var(--cds-gap-sm)">Targets are proposed pilot goals, not results or forecasts.</p>
+  </section>
+
+  <section id="trend" class="l1-card" data-embeddable>
+    <h2 class="l1-h">Settled sales vs operating costs, by week</h2>
+    <div class="l1-legend"><span><i class="l1-sw" data-draw="sw0"></i>Settled sales</span><span><i class="l1-sw" data-draw="sw1"></i>Operating costs</span></div>
+    <div class="l1-chart" data-draw="trend" data-source="weeks"></div>
+  </section>
+
+  <section id="weekly">
+    <h2 class="l1-h">Weekly scorecard</h2>
+    <div class="l1-tablewrap">
+      <table class="l1-table" data-source="weeks" data-row-key="week_start">
+        <thead><tr>
+          <th data-field="week_start">Week of</th>
+          <th data-field="registry_signups">Registry sign-ups</th>
+          <th data-field="settled_sales_usd">Settled sales</th>
+          <th data-field="operating_cost_usd">Costs</th>
+          <th data-field="orders">Orders</th>
+          <th data-field="site_visits">Visits</th>
+          <th data-field="link_clicks">Link clicks</th>
+          <th data-field="content_assets">Content</th>
+          <th data-field="merchant_prospects">Merchants</th>
+          <th data-field="live_shows">Live shows</th>
+          <th data-field="completed_work_items">Work items</th>
+          <th data-field="gat_review_hours">GAT hrs</th>
+          <th data-field="human_hours_saved">Hrs saved</th>
+        </tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+    <p class="l1-note" id="rows-empty">Nothing logged yet.</p>
+  </section>
+
+  <section id="log" class="l1-card">
+    <h2 class="l1-h">Log a week</h2>
+    <p class="l1-note">Enter real numbers only, from your store, affiliate, social and billing exports. Saving the same week again replaces it. Only editors can save.</p>
+    <form class="l1-form" id="weekform" style="margin-top:var(--cds-gap-md)">
+      <label>Week starting<input type="date" name="week_start" min="2026-01-01" max="2030-12-31" required></label>
+      <label>Registry sign-ups<input type="number" min="0" step="1" name="registry_signups"></label>
+      <label>Settled sales ($)<input type="number" min="0" step="0.01" name="settled_sales_usd"></label>
+      <label>Operating costs ($)<input type="number" min="0" step="0.01" name="operating_cost_usd"></label>
+      <label>Orders<input type="number" min="0" step="1" name="orders"></label>
+      <label>Site visits<input type="number" min="0" step="1" name="site_visits"></label>
+      <label>Link clicks<input type="number" min="0" step="1" name="link_clicks"></label>
+      <label>Content assets published<input type="number" min="0" step="1" name="content_assets"></label>
+      <label>Merchant prospects<input type="number" min="0" step="1" name="merchant_prospects"></label>
+      <label>Live-selling shows<input type="number" min="0" step="1" name="live_shows"></label>
+      <label>Work items approved<input type="number" min="0" step="1" name="completed_work_items"></label>
+      <label>GAT review hours<input type="number" min="0" step="0.25" name="gat_review_hours"></label>
+      <label>Human hours saved<input type="number" min="0" step="0.25" name="human_hours_saved"></label>
+    </form>
+    <button class="l1-btn" type="submit" form="weekform">Save week</button>
+    <p class="l1-msg l1-ok" id="msg-ok" hidden>Saved.</p>
+    <p class="l1-msg l1-bad" id="msg-date" hidden>Pick the week's start date first.</p>
+    <p class="l1-msg l1-bad" id="msg-fail" hidden>That wasn’t saved. Only editors of this dashboard can save weeks.</p>
+  </section>
+
+  <section id="team" class="l1-card">
+    <h2 class="l1-h">Active AI employees in the pilot</h2>
+    <ol class="l1-roster">
+      <li>#1 Mall Director: daily plan and weekly brief for GAT</li>
+      <li>#2 Gifts Store Manager: family registry campaigns (priority 1)</li>
+      <li>#6 Product Page Writer: Tahiti Raw Honey and gift collections</li>
+      <li>#9 Claims &amp; Compliance Checker: reviews every customer-facing draft</li>
+      <li>#11 Social Scheduler: daily posts driving to registries and honey</li>
+      <li>#12 Short Video Producer: scripts and clips, including from AATP</li>
+      <li>#18 Analytics Reporter: fills this scorecard from real exports</li>
+    </ol>
+    <p class="l1-note" style="margin-top:var(--cds-gap-sm)">The other 11 roles are reserved and switch on only when GAT approves.</p>
+  </section>
+</div>
+
+<script>
+window.L1 = {
+  TARGETS: { registry_signups: 50, merchant_prospects: 25, latest_content_assets: 100, live_shows: 1, operating_cost_usd: 2000 },
+  MONEY: d3.format('$,.0f'),
+  NUM: d3.format(',~f'),
+  FIELDS: ['registry_signups','settled_sales_usd','operating_cost_usd','orders','site_visits','link_clicks','content_assets','merchant_prospects','live_shows','completed_work_items','gat_review_hours','human_hours_saved'],
+};
+
+dash.calc('totals', {
+  inputs: ['weeks'],
+  title: 'Pilot totals to date',
+  description: 'Each column summed over every logged week; net is settled sales minus operating costs; content is the most recent week only.',
+  fn: (weeks) => {
+    const sum = (k) => d3.sum(weeks, (w) => +w[k] || 0);
+    const latest = weeks.slice().sort((a, b) => d3.ascending(a.week_start, b.week_start)).pop();
+    return [{
+      weeks_logged: weeks.length,
+      registry_signups: sum('registry_signups'),
+      settled_sales_usd: sum('settled_sales_usd'),
+      operating_cost_usd: sum('operating_cost_usd'),
+      net_usd: sum('settled_sales_usd') - sum('operating_cost_usd'),
+      orders: sum('orders'),
+      site_visits: sum('site_visits'),
+      merchant_prospects: sum('merchant_prospects'),
+      live_shows: sum('live_shows'),
+      completed_work_items: sum('completed_work_items'),
+      gat_review_hours: sum('gat_review_hours'),
+      human_hours_saved: sum('human_hours_saved'),
+      latest_content_assets: latest ? (+latest.content_assets || 0) : 0,
+    }];
+  },
+});
+
+dash.onData(() => {
+  const t = dash.data('totals');
+  const n = t.status === 'ok' && t.data && t.data[0] ? t.data[0].weeks_logged : 0;
+  document.querySelectorAll('#take-empty').forEach((p) => { p.hidden = n > 0; });
+  document.querySelectorAll('#take-some').forEach((p) => { p.hidden = n === 0; });
+  const w = dash.data('weeks');
+  document.querySelectorAll('#rows-empty').forEach((p) => { p.hidden = w.status === 'ok' && w.data.length > 0; });
+});
+
+function l1Total(field) {
+  const t = dash.data('totals');
+  if (t.status !== 'ok' || !t.data || !t.data[0]) return null;
+  return t.data[0][field];
+}
+
+dash.draw('kpi', (el) => {
+  const v = l1Total(el.dataset.field);
+  if (dash.data('totals').status !== 'loading') el.classList.remove('dash-skeleton');
+  el.textContent = v == null ? '—' : ('money' in el.dataset ? L1.MONEY(v) : L1.NUM(v));
+});
+for (const [name, field, money] of [['t-weeks','weeks_logged'],['t-sales','settled_sales_usd',1],['t-cost','operating_cost_usd',1],['t-reg','registry_signups']]) {
+  dash.draw(name, (el) => { const v = l1Total(field); el.textContent = v == null ? '—' : (money ? L1.MONEY(v) : L1.NUM(v)); });
+}
+dash.draw('target', (el) => {
+  const v = L1.TARGETS[el.dataset.field];
+  el.textContent = el.dataset.field === 'operating_cost_usd' ? L1.MONEY(v) : L1.NUM(v);
+});
+dash.draw('bar', (el) => {
+  const v = l1Total(el.dataset.field) || 0;
+  const target = L1.TARGETS[el.dataset.field];
+  el.style.width = Math.min(100, (v / target) * 100) + '%';
+  el.style.background = el.dataset.field === 'operating_cost_usd' && v > target ? 'var(--color-bad)' : 'var(--color-ok)';
+});
+dash.draw('sw0', (el) => { el.style.background = dash.colors[0]; });
+dash.draw('sw1', (el) => { el.style.background = dash.colors[1]; });
+
+dash.draw('rows', (tb) => {
+  const w = dash.data('weeks');
+  const rows = w.status === 'ok' ? w.data.slice().sort((a, b) => d3.ascending(a.week_start, b.week_start)) : [];
+  const money = new Set(['settled_sales_usd','operating_cost_usd']);
+  tb.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = encodeURIComponent(r.week_start);
+    const td0 = document.createElement('td'); td0.textContent = r.week_start; tr.append(td0);
+    for (const f of L1.FIELDS) {
+      const td = document.createElement('td');
+      const v = r[f];
+      td.textContent = v == null || v === '' ? '—' : (money.has(f) ? L1.MONEY(+v) : L1.NUM(+v));
+      tr.append(td);
+    }
+    return tr;
+  }));
+});
+
+dash.draw('trend', (el) => {
+  const w = dash.data('weeks');
+  el.replaceChildren();
+  if (w.status === 'error') { const p = document.createElement('p'); p.className = 'l1-note'; p.textContent = 'The weekly numbers failed to load.'; el.append(p); return; }
+  const rows = w.status === 'ok' ? w.data.slice().sort((a, b) => d3.ascending(a.week_start, b.week_start)) : [];
+  if (!rows.length) { const p = document.createElement('p'); p.className = 'l1-note'; p.textContent = 'The chart appears once the first week is logged.'; el.append(p); return; }
+  const W = el.clientWidth || 320, H = 240, m = { t: 10, r: 10, b: 28, l: 56 };
+  const keys = ['settled_sales_usd', 'operating_cost_usd'];
+  const labels = { settled_sales_usd: 'Settled sales', operating_cost_usd: 'Operating costs' };
+  const x0 = d3.scaleBand().domain(rows.map((r) => r.week_start)).range([m.l, W - m.r]).padding(0.25);
+  const x1 = d3.scaleBand().domain(keys).range([0, x0.bandwidth()]).padding(0.1);
+  const max = d3.max(rows, (r) => d3.max(keys, (k) => +r[k] || 0)) || 1;
+  const y = d3.scaleLinear().domain([0, max]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Grouped bars of settled sales and operating costs for each logged week');
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('$,.0s')))
+    .call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+  const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x0).tickFormat((d) => d3.utcFormat('%b %-d')(new Date(d + 'T00:00:00Z'))))
+    .call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+  if (x0.bandwidth() < 40) xa.selectAll('text').filter((d, i) => i % 2).remove();
+  const tip = document.createElement('div'); tip.className = 'l1-tip'; tip.hidden = true; el.append(tip);
+  svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x0(r.week_start)},0)`)
+    .selectAll('rect').data((r) => keys.map((k) => ({ r, k, v: +r[k] || 0 }))).join('rect')
+    .attr('x', (d) => x1(d.k)).attr('width', x1.bandwidth())
+    .attr('y', (d) => y(d.v)).attr('height', (d) => y(0) - y(d.v))
+    .style('fill', (d) => dash.colors[keys.indexOf(d.k)])
+    .on('pointerenter pointermove', (ev, d) => {
+      tip.hidden = false;
+      tip.textContent = `Week of ${d.r.week_start} · ${labels[d.k]}: ${L1.MONEY(d.v)}`;
+      const b = el.getBoundingClientRect();
+      const left = Math.min(ev.clientX - b.left + 10, W - tip.offsetWidth - 4);
+      tip.style.left = Math.max(0, left) + 'px'; tip.style.top = (ev.clientY - b.top - 36) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+});
+
+document.querySelectorAll('#weekform').forEach((form) => {
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const show = (id) => ['msg-ok','msg-date','msg-fail'].forEach((m) => document.querySelectorAll('#' + m).forEach((p) => { p.hidden = m !== id; }));
+    const dateEl = form.elements.week_start;
+    const week = dateEl.value;
+    if (!week || !dateEl.validity.valid || !/^\d{4}-\d{2}-\d{2}$/.test(week)) { show('msg-date'); return; }
+    const row = { week_start: week };
+    for (const f of L1.FIELDS) { const v = form.elements[f].value; row[f] = v === '' ? null : Number(v); }
+    try {
+      const db = await claude.use('db');
+      await db.doc(`data/pilot/weeks/${week}`).set(row);
+      show('msg-ok');
+      form.reset();
+    } catch { show('msg-fail'); }
+  });
+});
+</script>
