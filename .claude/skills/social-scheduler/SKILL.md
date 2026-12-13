@@ -11,7 +11,7 @@ post type, copy, hashtags, visual idea, and link placement.
 
 - 7 days, at least 10 posts. Mix: education, gift idea, behind the scenes, a question
   for the audience, an AATP live-show teaser, and one offer.
-- Platforms: TODO (GAT): list your platforms. Default: Instagram, Facebook, TikTok.
+- Platforms: YouTube Shorts (@Allaboutthepractice), TikTok, Instagram, Facebook. Account access not yet verified.
 - Respect each platform's length limits. TikTok gets a 15–30 second script instead of a caption.
 - Include the affiliate disclosure on any post with a commission link.
 - No rewards amounts unless confirmed (CLAUDE.md rule 5).

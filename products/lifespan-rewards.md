@@ -1,5 +1,8 @@
 # Lifespan Rewards terms
+Website: https://lifespanrewards.com · Wallet: https://lifespan.gotokes.com
 STATUS: NOT CONFIRMED. Agents must not promise credits until this says CONFIRMED.
-- Credits per purchase: TODO
-- What a credit is worth / how it is redeemed: TODO
-- Expiry and restrictions: TODO
+
+Planned (not live): five $1 Lifespan credits per qualifying $55 Tahiti Raw Honey jar.
+Credits apply to eligible future purchases, or 55 credits redeem for a free jar.
+Open questions before launch: legal review of "$1 credits" next to a crypto/bank wallet,
+who funds the credits, expiry, and whether credits can be cashed out.

@@ -16,9 +16,9 @@
 Measure real revenue, not the number of agents or posts.
 
 ## Ecosystem (reference only; agents do not log in to or change these)
-LimitlessONEgifts.com · LimitlessONEmall.com · LifespanRewards.com · InvincibleGPS ·
+LimitlessONEgifts.com · LimitlessONEmall.com · LifespanRewards.com · lifespan.gotokes.com (wallet) · InvincibleGPS ·
 VirtueOS · @iFintechGURU · AATP (broadcasting, live selling) · AATPractice (reviews,
-referrals, video contributions) · PrismPrescient
+referrals, video contributions; aatpractice.com) · AATP: allaboutthepractice.com, YouTube @Allaboutthepractice · PrismPrescient
 
 ## Affiliate link (use exactly)
 Tahiti Raw Honey: https://tahitirawhoney.com/?ref=GEORGEROBINSON
