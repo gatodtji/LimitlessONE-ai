@@ -25,4 +25,6 @@ Every customer-facing draft passes #9 before GAT sees it.
 | 17 | Lifespan Rewards Concierge | Care & Numbers | RESERVED (until terms confirmed) | Rewards questions and reminders | Reply drafts | Rewards redeemed |
 | 18 | Analytics Reporter | Care & Numbers | ACTIVE | Weekly scorecard | Dashboard numbers | Report on time, numbers sourced |
 
+Full SOP titles: see `sop-map.md`. The 30-day strategy (2026-12-14) sets the pilot budget at $500/month (proposed, needs GAT approval), keeping the $2,000 expansion scenario.
+
 Grok option mapping: B = #2 · D = #11, #12 · A = #6 · C = #4 · E = #5, #3.
